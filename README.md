@@ -1,6 +1,6 @@
 # CineCatalog - Katalog Film (UAS Mobile Programming)
 
-Aplikasi mobile Flutter yang menampilkan katalog film dinamis dari **TMDB (The Movie Database) API** dengan tampilan **Dark Cinema Theme**, filter kategori genre, pencarian film, halaman detail lengkap, serta fitur notifikasi lokal pengingat menonton (*Watchlist Reminder*).
+Aplikasi mobile Flutter yang menampilkan katalog film dinamis dari **TMDB (The Movie Database) API** dengan tampilan **Dark Cinema Theme**, filter kategori genre, pencarian film, halaman detail lengkap, halaman **Watchlist Saya**, serta fitur notifikasi lokal pengingat menonton (*Watchlist Reminder*).
 
 Dibuat dan dikembangkan sebagai proyek **Ujian Akhir Semester (UAS)** mata kuliah Pemrograman Mobile (lanjutan dari proyek UTS).
 
@@ -10,13 +10,15 @@ Dibuat dan dikembangkan sebagai proyek **Ujian Akhir Semester (UAS)** mata kulia
 - **Filter Film Berdasarkan Genre Dinamis:** Menyediakan `ChoiceChip` horizontal (*Semua, Action, Comedy, Drama, Horror, Romance, Sci-Fi, Animation*) yang memuat daftar film sesuai kategori melalui endpoint `/discover/movie`.
 - **Pencarian Film (*Search Bar*):** Kolom pencarian interaktif untuk mencari judul film tertentu secara dinamis ke endpoint `/search/movie`, dilengkapi tombol hapus (`X`) untuk mengembalikan daftar film ke kondisi awal.
 - **Halaman Detail Film (`MovieDetailPage`):** Menampilkan informasi lengkap saat poster diketuk, mencakup gambar latar lebar (*backdrop*), poster film, judul, tanggal rilis, rating, label (*chip*) genre, dan sinopsis lengkap.
-- **Notifikasi Lokal Pengingat Menonton (*Watchlist Reminder*):** Tombol **"Ingatkan Saya untuk Menonton"** di halaman detail yang memicu notifikasi langsung ke bilah status perangkat Android menggunakan `flutter_local_notifications` beserta konfirmasi `SnackBar`.
+- **Halaman Watchlist Saya (`WatchlistPage`):** Halaman baru yang dapat diakses melalui ikon *bookmark* merah di bagian kanan atas `AppBar` `HomePage`. Menampilkan daftar film yang telah ditandai pengguna, lengkap dengan tombol hapus untuk mengeluarkan film dari daftar dan navigasi langsung kembali ke halaman detail film.
+- **Notifikasi Lokal Pengingat Menonton (*Watchlist Reminder*):** Tombol **"Ingatkan Saya untuk Menonton"** di halaman detail yang otomatis menyimpan film ke daftar **Watchlist Saya**, memicu notifikasi langsung ke bilah status perangkat Android menggunakan `flutter_local_notifications`, serta menampilkan konfirmasi `SnackBar`.
 - **Penanganan Kondisi Data (*Loading, Empty, & Error State*):** Menampilkan indikator `CircularProgressIndicator` saat memuat data, pesan *"Film tidak ditemukan."* jika hasil pencarian kosong, serta ikon dan pesan galat saat jaringan terputus.
 - **Tombol Muat Ulang (*Coba Lagi*):** Memungkinkan pengguna mencoba mengambil ulang data dari server ketika terjadi kegagalan koneksi tanpa harus menutup aplikasi.
 - **Gambar Pengganti (*Placeholder* & *Error Builder*):** Menampilkan gambar pengganti otomatis apabila data film dari API tidak memiliki poster atau *backdrop*, sehingga tampilan grid tetap rapi.
 
 ## Pengembangan dari UTS ke UAS
 
+- **Halaman Baru (`WatchlistPage`) & Integrasi Navigasi:** Menambahkan halaman baru **Watchlist Saya** (`lib/pages/watchlist_page.dart`) beserta `WatchlistService` untuk mengelola daftar film pilihan, terhubung melalui navigasi `Navigator.push` dari ikon *bookmark* di `AppBar` `HomePage` dan tombol pengingat di `MovieDetailPage`.
 - **Pembaruan UI/UX:** Mengubah tema terang (*Light Theme*) dan daftar memanjang (`ListView`) pada UTS menjadi **Dark Cinema Theme** dengan tata letak **Grid 2 Kolom** (`GridView`).
 - **Filter Dinamis:** Menambahkan filter kategori berbasis genre menggunakan `ChoiceChip` dan endpoint `/discover/movie`.
 - **Halaman Detail Lebih Informatif:** Menambahkan *backdrop image* bergradasi, label kategori genre, dan tombol pengingat tontonan.
@@ -42,7 +44,8 @@ lib/
 │   └── notification_service.dart
 └── pages/
     ├── home_page.dart
-    └── movie_detail_page.dart
+    ├── movie_detail_page.dart
+    └── watchlist_page.dart
 ```
 ## Langkah Menjalankan Aplikasi
 
